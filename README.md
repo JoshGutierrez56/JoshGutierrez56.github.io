@@ -41,6 +41,12 @@ The site was developed with AI assistance and Higgsfield's website tooling, then
 
 No contact form, tracking script, advertising SDK, account system or backend is included. Display fonts are self-hosted with their original licenses; system fallbacks remain available. Public contact links use the owner-approved email and LinkedIn destinations.
 
+## Résumé maintenance
+
+Use the owner's established one-page Times New Roman or Garamond résumé template, including its black text, section rules, date tabs and spacing. Export the existing document; do not generate a website-styled résumé or substitute a research-and-experience summary. Preserve its verified experience content and keep private contact details out of the public copy. The blue sans-serif summary-résumé design is rejected and must not be reused.
+
+The canonical public PDF is `public/assets/josh-gutierrez-resume.pdf`. Keep `josh-gutierrez-public-resume.pdf` byte-identical for existing links. Verify the rendered page and live PDF bytes after replacing either file.
+
 ## License
 
 The MIT license applies to original website source code. It does not grant rights to research data, documents, generated artwork, third-party libraries, fonts or linked content. See `LICENSE`.

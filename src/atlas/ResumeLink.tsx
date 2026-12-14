@@ -1,6 +1,6 @@
 import { Arrow } from "./Shared";
 
-export const resumeUrl = "/assets/josh-gutierrez-public-resume.pdf";
+export const resumeUrl = "/assets/josh-gutierrez-resume.pdf";
 
 export default function ResumeLink({ className = "a-text-link", compact = false }: {
   className?: string;
