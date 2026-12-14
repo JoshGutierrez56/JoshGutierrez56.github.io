@@ -4,6 +4,7 @@ import { career, projectUrl } from "./data";
 import { PageHeading, Arrow } from "./Shared";
 import { github } from "../content";
 import Contact from "./Contact";
+import ResumeLink from "./ResumeLink";
 
 export default function About() {
   const [chapter, setChapter] = useState(4);
@@ -58,6 +59,7 @@ export default function About() {
           <a className="a-text-link" href="/methods/">
             Explore the research method <Arrow />
           </a>
+          <div className="a-about-resume"><ResumeLink /></div>
         </div>
       </section>
       <section className="a-section">

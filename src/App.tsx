@@ -8,6 +8,7 @@ import CaseStudy from "./atlas/CaseStudy";
 import Lab from "./atlas/Lab";
 import Methods from "./atlas/Methods";
 import About from "./atlas/About";
+import ResumeLink from "./atlas/ResumeLink";
 import { ContactLinks } from "./atlas/Contact";
 import { Arrow, EvidenceLabel, PageHeading } from "./atlas/Shared";
 import { pageTitles, projectUrl, shortNames } from "./atlas/data";
@@ -257,6 +258,7 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
             <div className="a-mobile-explore"><span className="a-eyebrow">MORE WAYS TO EXPLORE</span>{exploreTabs.map(([url,label]) => <a key={url} href={url} aria-current={path===url ? "page" : undefined}>{label}</a>)}</div>
           </nav>
           <div className="a-header-tools">
+            <ResumeLink className="a-header-resume" compact />
             <button
               className="a-search-trigger"
               onClick={openSearch}
@@ -328,6 +330,7 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
               <a href="/about/">
                 About & experience <Arrow />
               </a>
+              <ResumeLink />
               <a href={github} target="_blank" rel="noreferrer">
                 GitHub <Arrow />
               </a>

@@ -70,3 +70,12 @@
 .atlas-root .a-evidence-preview .evidence-preview-scope{font-size:13px;line-height:1.75}
 .atlas-root .evidence-preview-art>span{font-size:11px;line-height:1.6}
 @media(max-width:760px){.atlas-root .evidence-preview-row{grid-template-columns:90px 1fr 65px;gap:8px}.atlas-root .evidence-preview-top{flex-wrap:wrap;gap:8px}.atlas-root .evidence-preview-top>span:last-child{max-width:none;text-align:left}}
+/* Keep the public résumé one action away without replacing the atlas navigation. */
+.a-header-resume{display:inline-flex;align-items:center;min-height:44px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.a-header-resume:hover{color:#254da4}
+.a-about-resume{margin-top:18px}
+@media(max-width:700px){.a-header-tools{gap:10px}.a-header-resume{font-size:11px}}
+@media(min-width:701px) and (max-width:900px){.a-header nav{gap:14px}.a-header nav a{font-size:11px;min-height:auto}.a-header-tools{gap:10px}}
+.a-upstream-followup>div{grid-template-columns:1fr}
+.a-upstream-followup article p{font-size:14px;line-height:1.8}
+#upstream-contribution{scroll-margin-top:110px}

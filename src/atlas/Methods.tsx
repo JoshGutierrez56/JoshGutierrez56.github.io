@@ -106,6 +106,18 @@ export default function Methods() {
         </div>
       </section>
       <MethodWorkbench />
+      <section className="a-method-boundaries a-upstream-followup" aria-labelledby="upstream-contribution">
+        <h2 id="upstream-contribution">Open source.<br /><em>Numerical scrutiny.</em></h2>
+        <div><article>
+          <h3>skfolio · weighted-GMD stability</h3>
+          <p>An AI-assisted follow-up to an existing contributor's pull request: reproduced cancellation with concentrated scenario probabilities, proposed a stable formulation, and added 12 regression cases. All 733 measure tests and 232 separate exact-reference comparisons passed.</p>
+          <p>Submitted as a technical comment and patch, not a competing feature. Maintainer assessment and acceptance are pending; the original weighted-GMD feature remains its author's work.</p>
+          <div className="a-source-list">
+            <a href="https://github.com/skfolio/skfolio/pull/585#issuecomment-7685589519" target="_blank" rel="noreferrer">Reproduction, derivation & test limits <Arrow /></a>
+            <a href="https://github.com/JoshGutierrez56/skfolio/commit/e508a100dcd8a091de21f59f5ec79af57959f13f" target="_blank" rel="noreferrer">Proposed patch & regression tests <Arrow /></a>
+          </div>
+        </article></div>
+      </section>
       <section className="a-method-boundaries">
         <h2>
           Different evidence.

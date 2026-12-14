@@ -18,6 +18,7 @@ export default function CaseStudy({
 }) {
   const p = projects.find((x) => x.id === id)!;
   const story = stories[id];
+  const codeLink = p.links.find(link => /^https:\/\/github\.com\/[^/]+\/[^/#?]+\/?$/.test(link.href));
   const [tab, setTabState] = useState("overview");
   const [copied, setCopied] = useState(false);
   const tabs = [
@@ -83,6 +84,8 @@ export default function CaseStudy({
           >
             {p.links[0]?.label || "Research library"} <Arrow />
           </a>
+          {codeLink && codeLink !== p.links[0] && <a className="a-text-link" href={codeLink.href} target="_blank" rel="noreferrer">Code & methods <Arrow /></a>}
+          {id === "customization" && <a className="a-text-link" href="/assets/portfolio-customization-brief.pdf" target="_blank" rel="noreferrer">One-page decision brief · PDF <Arrow /></a>}
         </div>
         </div>
         <EvidencePreview id={id} status={p.status} onOpen={()=>{setTab("exhibit");requestAnimationFrame(()=>document.getElementById("tab-exhibit")?.scrollIntoView({block:"start",behavior:"instant"}));}} />

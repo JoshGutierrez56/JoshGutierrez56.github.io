@@ -1,4 +1,5 @@
 import QuickReview from "./QuickReview";
+import ResumeLink from "./ResumeLink";
 import Contact, { ContactLinks } from "./Contact";
 import ScrollResearch from "./ScrollResearch";
 import ResearchTheater from "./ResearchTheater";
@@ -63,7 +64,7 @@ export default function Home({
                 See three selected projects <Arrow />
               </a>
             </div>
-            <div className="a-hero-secondary"><a className="a-text-link" href="/lab/">Decision Lab <Arrow /></a><ContactLinks compact /></div>
+            <div className="a-hero-secondary"><ResumeLink /><a className="a-text-link" href="/lab/">Decision Lab <Arrow /></a><ContactLinks compact /></div>
           </div>
           <button className="a-landscape-toggle" aria-expanded={landscapeOpen} aria-controls="home-landscape" onClick={()=>setLandscapeOpen(!landscapeOpen)}>{landscapeOpen ? 'Close the research landscape' : 'Explore the research landscape'} <span aria-hidden="true">{landscapeOpen ? '−' : '+'}</span></button>
           <div id="home-landscape" className={`a-hero-landscape${landscapeOpen ? ' is-expanded' : ''}`}>
