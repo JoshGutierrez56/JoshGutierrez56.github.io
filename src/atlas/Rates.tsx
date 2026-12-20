@@ -43,7 +43,7 @@ export function Surface({article=false}:{article?:boolean}) {
         <p className="rate-line">The Fed cut 100 bp. The {period(term)} {end>start?'rose':'fell'} <em>{Math.abs(end-start)} bp.</em></p>
         <span className="a-contact-sr">{pct(start)} on September 17 to {pct(end)} on December 31, 2024. One basis point is 0.01 percentage point.</span>
       </div>
-      {!article && <a className="ed-read" href="/rates/">What did that mean for a bond portfolio? <Arrow /></a>}
+      {!article && <a className="ed-read" href="/rates/">Why I’d stay neutral on the yield curve <Arrow /></a>}
     </figcaption>
   </figure>;
 }
@@ -53,13 +53,13 @@ export function Cover(){
     <div className="edition-copy a-hero-copy">
       <p className="ed-label ed-kicker">Investment strategy &amp; client solutions</p>
       <h1 id="home-title" tabIndex={-1}>Josh <em>Gutierrez</em></h1>
-      <p className="ed-intro">I help institutional investors understand what drove returns and where the risks are. Over seven years, I’ve worked in fixed income at Wellington and Loomis Sayles and real estate at AEW.</p>
+      <p className="ed-intro">I help institutional investors understand what drove returns and which risks they’re taking. I analyzed bond portfolios at Wellington and Loomis Sayles and investigated real estate fund data at AEW.</p>
       <div className="profile-actions ed-actions">
         <a className="ed-primary" href="/rates/">Read the rates brief <Arrow /></a>
-        <a className="ed-experience" href="#experience">Experience <span aria-hidden="true">↓</span></a>
+        <a className="ed-experience" href="#mandate">Test a mandate <span aria-hidden="true">↓</span></a>
       </div>
       <div className="profile-links ed-social">
-        <span>Boston, MA</span><a href={`mailto:${contactEmail}`}>Email <Arrow /></a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a><a href={github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+        <a href="#experience">Experience ↓</a><a href={`mailto:${contactEmail}`}>Email <Arrow /></a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a><a href={github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
       </div>
     </div>
     <Surface />
@@ -79,7 +79,7 @@ function PositionTest({step,setStep}:{step:number;setStep:(n:number)=>void}) {
         <div className="tilt-control"><button aria-label="Reduce 10-year exposure" onClick={()=>setStep(Math.max(-100,step-25))} disabled={step===-100}>−</button>
           <input id="shift" type="range" min={-1} max={1} step={0.01} value={tilt} onChange={e=>setStep(Math.round(Number(e.target.value)*100))} aria-valuetext={`${tilt.toFixed(2)} years relative to the benchmark`}/>
           <button aria-label="Increase 10-year exposure" onClick={()=>setStep(Math.min(100,step+25))} disabled={step===100}>+</button></div>
-        <div className="tilt-legend"><span>More 2-year</span><button onClick={()=>setStep(50)}>Reset</button><span>More 10-year</span></div>
+        <div className="tilt-legend"><span>More 2-year</span><button type="button" aria-label="Test neutral exposure" onClick={()=>setStep(0)}>Neutral</button><button type="button" onClick={()=>setStep(50)}>Reset</button><span>More 10-year</span></div>
       </div>
       <output htmlFor="shift" aria-live="polite"><strong>{signed(pnl)}</strong><span>Estimated price effect vs. benchmark</span></output>
     </div>
@@ -123,7 +123,7 @@ export default function Rates(){
         <h1 tabIndex={-1}>We matched duration. <em>Why did we lag?</em></h1>
         <p>From September 17 to December 31, 2024, the 10-year Treasury yield rose 93 basis points and the 2-year rose 66. Moving half a year of duration from the 2-year to the 10-year would have cost an estimated <strong>13.5 basis points</strong> against the benchmark.</p>
         <div className="brief-actions"><a className="ed-primary" href="/assets/treasury-brief.pdf" target="_blank" rel="noreferrer">One-page brief · PDF <Arrow /></a><a href={workbook} className="ed-read" download>Excel model ↓</a></div>
-        <a className="ed-read to-sizing" href="#size">How I’d size the position before the cut ↓</a>
+        <a className="ed-read to-sizing" href="#size">Would I take the trade? ↓</a>
       </div>
       <PositionTest step={step} setStep={setStep}/>
     </div>

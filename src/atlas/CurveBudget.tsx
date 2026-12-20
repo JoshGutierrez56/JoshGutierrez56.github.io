@@ -46,19 +46,20 @@ export default function CurveBudget({proposed,onApply}: {proposed: number; onApp
   return <section id="size" className="curve-budget" aria-labelledby="size-heading" tabIndex={-1}>
     <div className="slope-story">
       <p className="ed-label">Before the first cut · Sep 17, 2024</p>
-      <h2 id="size-heading">How much risk would I <em>take?</em></h2>
-      <p>In the prior three months, both yields fell. The 2-year fell faster, so the gap widened by <strong>{shock} bp</strong>. I’d test that move in both directions before deciding how much to hold.</p>
+      <h2 id="size-heading">I’d start <em>neutral.</em></h2>
+      <p>A Fed cut alone tells me little about the gap between 10-year and 2-year yields. In the prior three months both fell, yet the gap widened <strong>{shock} bp</strong> because the 2-year fell faster.</p>
+      <p>I’d consider adding 10-year exposure if I expected falling inflation to pull long yields down faster than short yields, by enough to cover costs. If I expected cuts to push short yields down faster, I’d pass.</p>
       <SpreadPlot />
       <p className="slope-after"><strong>What happened next?</strong> Both yields rose through year-end, but the 10-year rose faster. The gap widened another {later} bp. Extra 10-year exposure would have hurt in both markets.</p>
     </div>
     <div className="budget-case">
-      <p className="ed-label">Scenario loss budget · ±{shock} bp stress</p>
+      <p className="ed-label">Loss budget if we trade · ±{shock} bp stress</p>
       <div className="budget-options" role="group" aria-label="Choose a hypothetical relative loss budget for this stress">
         {[5,10,20,30].map(limit=><button key={limit} type="button" aria-pressed={limit===budget} aria-controls="budget-answer" onClick={()=>setBudget(limit)}>{limit} bp</button>)}
       </div>
       <div id="budget-answer" aria-live="polite" aria-atomic="true">
-        <p className="budget-call">{!proposed ? 'No tilt to trim.' : changed ? <>I’d trim the tilt to <em>{duration(limited)}.</em></> : <>I’d keep the tilt at <em>{duration(limited)}.</em></>}</p>
-        <p className="budget-logic">Divide {budget} bp by {shock} bp and round down to {(cap/100).toFixed(2)} years. The next step, {((cap+1)/100).toFixed(2)} years, would cost {((cap+1)*shock/100).toFixed(2)} bp. A larger move could still exceed the budget.</p>
+        <p className="budget-call">{!proposed ? 'Neutral: no active tilt.' : changed ? <>Trim the proposal to <em>{duration(limited)}.</em></> : <>The tilt fits at <em>{duration(limited)}.</em></>}</p>
+        <p className="budget-logic">Divide the {budget} bp loss budget by {shock} bp and round down to {(cap/100).toFixed(2)} years. The next step, {((cap+1)/100).toFixed(2)} years, would cost {((cap+1)*shock/100).toFixed(2)} bp. A larger move could still exceed the budget.</p>
         <table className="ed-table budget-results">
           <caption className="a-contact-sr">Estimated relative price effects for the proposed and limited positions</caption>
           <thead><tr><th scope="col">Position</th><th scope="col">Proposed</th><th scope="col">Sized</th></tr></thead>

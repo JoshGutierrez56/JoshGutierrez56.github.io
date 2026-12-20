@@ -1,5 +1,6 @@
 import QuickReview from "./QuickReview";
-import { Experience, ClientNote } from "./InvestmentIntro";
+import { Experience } from "./InvestmentIntro";
+import Mandate from "./Mandate";
 import { Cover } from "./Rates";
 import Contact from "./Contact";
 import ScrollResearch from "./ScrollResearch";
@@ -48,8 +49,8 @@ export default function Home({
       <div className="a-shell ed-history"><Experience />
         <div className="ed-education"><p>MBA &amp; MS in Finance, Northeastern University <span>·</span> BA in Economics, Hamilton College</p><a href="/about/">360 Huntington Fund · Head of Equity Research <Arrow /></a></div>
       </div>
+      <Mandate />
       <div id="quick-review"><QuickReview /></div>
-      <section className="a-shell ed-next" aria-labelledby="second-brief"><div><p className="ed-label ed-kicker">Portfolio construction · Independent research</p><h2 id="second-brief">How much is less trading <em>worth?</em></h2><p>For an investor tracking a benchmark, I’d keep the extra trades. In this study, the savings from trading less came with a larger gap between portfolio and benchmark returns.</p></div><ClientNote /></section>
       <div className="a-shell optional-landscape">
           <button className="a-landscape-toggle" aria-expanded={landscapeOpen} aria-controls="home-landscape" onClick={()=>setLandscapeOpen(!landscapeOpen)}>{landscapeOpen ? 'Close the research landscape' : 'Explore the research landscape'} <span aria-hidden="true">{landscapeOpen ? '−' : '+'}</span></button>
           <div id="home-landscape" hidden={!landscapeOpen} className={`a-hero-landscape${landscapeOpen ? ' is-expanded' : ''}`}>

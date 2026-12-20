@@ -5,6 +5,8 @@
 .curve-budget h2,.ed-page .budget-call{font:400 clamp(33px,3.05vw,47px)/1.1 var(--display);letter-spacing:-.035em;color:var(--navy);margin:16px 0 12px;text-wrap:balance}
 .curve-budget h2 em,.ed-page .budget-call em{font:italic 400 1em/1 var(--display);letter-spacing:-.03em;color:var(--blue);white-space:nowrap}
 .curve-budget :is(.slope-story>p:not(.ed-label),.budget-logic,.budget-note){font-size:16px;line-height:1.55;color:#304661;text-wrap:pretty}
+.curve-budget .slope-story>p:not(.ed-label)+p{margin-top:12px}
+.atlas-root .tilt-legend button{min-width:44px}
 .curve-budget strong{font-weight:600;color:var(--navy)}
 .ed-page .slope-figure{margin:22px 0 12px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
 .slope-figure figcaption,.slope-source{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px;flex-wrap:wrap}

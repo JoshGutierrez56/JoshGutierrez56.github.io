@@ -36,22 +36,47 @@ with sync_playwright() as pw:
         stats = note.locator('dd').all_text_contents()
         assert f'${expected_saving}' in stats[0] and stats[1] == f'+{expected_risk} bp', stats
         assert f'{expected_turnover}%' in note.inner_text()
+        breach = round((value(hi, risk) - 1.50) * 100)
+        expect(note.locator('.mandate-why')).to_contain_text(f'{breach} bp above the 1.50% limit')
+        expect(note.locator('.note-numbers')).to_contain_text('vs. closest tracker')
         page.get_by_role('button', name='Analyst view').focus()
         page.keyboard.press('Enter')
         expect(note.locator('table')).to_be_visible()
-        for i, (k, unit) in enumerate([(volume, '%'), (risk, '%'), (cost, ' bp')]):
+        for i, row in enumerate((lo, hi, rows['Proportional'])):
             cells = note.locator('tbody tr').nth(i).locator('td').all_text_contents()
-            assert cells == [f'{value(r,k):.2f}{unit}' for r in [lo,hi]], cells
+            assert cells == [f'{value(row,k):.2f}{unit}' for k, unit in [(risk, '%'), (volume, '%'), (cost, ' bp')]], cells
+        if width == 1440:
+            report['mandates'] = []
+            for te, vol in [(1.50, 10), (1.50, 20), (1.75, 20), (1.75, 10)]:
+                for label, cap in [('Gross tracking error', f'{te:.2f}%'), ('One-way turnover', f'{vol}%')]:
+                    button = page.get_by_role('group', name=label).get_by_role('button', name=cap, exact=True)
+                    button.focus()
+                    page.keyboard.press('Space')
+                    expect(button).to_have_attribute('aria-pressed', 'true')
+                candidates = [r for r in rows.values() if value(r, risk) <= te and value(r, volume) <= vol]
+                choice = min(candidates, key=lambda r: value(r, cost), default=None)
+                expect(note.locator('.mandate-readout')).to_contain_text(f'{len(candidates)} of 3')
+                for i, row in enumerate((lo, hi, rows['Proportional'])):
+                    status = note.locator('tbody tr').nth(i).locator('th span')
+                    if row in candidates:
+                        expect(status).to_have_text('Preferred' if row == choice else 'Qualifies')
+                    else:
+                        over = 'both' if value(row, risk) > te and value(row, volume) > vol else 'risk' if value(row, risk) > te else 'turnover'
+                        expect(status).to_have_text('Over ' + over)
+                report['mandates'].append([te, vol, len(candidates), choice and choice['method']])
+            page.get_by_role('button', name='1.50%', exact=True).click()
         assert page.evaluate('''() => document.documentElement.scrollWidth <= innerWidth &&
             [...document.querySelectorAll('.note-table td, .note-table th, .note-switch button, .ed-social a, .note-links a, .ed-actions a')].every(el => {
               const box=el.getBoundingClientRect(); return el.scrollWidth <= el.clientWidth+1 && box.left >= -0.5 && box.right <= innerWidth + 0.5 && parseFloat(getComputedStyle(el).fontSize) >= 13;
             })'''), width
-        assert page.evaluate('''() => {const boxes = [...document.querySelectorAll('.edition-copy a, .client-note a, .client-note button, .rate-terms button')].map(el=>el.getBoundingClientRect()); return boxes.every((b,i)=> b.height>=43.9 && boxes.every((c,j)=>i===j || c.left>=b.right || c.top>=b.bottom || b.left>=c.right || b.top>=c.bottom))}'''), width
+        assert page.evaluate('''() => {const boxes = [...document.querySelectorAll('.edition-copy a, .client-note a, .client-note button, .rate-terms button, .mandate-limit button')].map(el=>el.getBoundingClientRect()); return boxes.every((b,i)=> b.height>=43.9 && boxes.every((c,j)=>i===j || c.left>=b.right || c.top>=b.bottom || b.left>=c.right || b.top>=c.bottom))}'''), width
         page.get_by_role('button', name='Client view').click()
         expect(note.locator('dl')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         report['widths'].append(width)
-    page.locator('.profile-actions [href="#experience"]').click()
+    page.locator('.profile-actions [href="#mandate"]').click()
+    expect(page.locator('#mandate')).to_be_in_viewport()
+    page.locator('.profile-links [href="#experience"]').click()
     expect(page.locator('#experience')).to_be_in_viewport()
     for i in range(3):
         page.locator('.a-audiences button').nth(i).click()
@@ -66,7 +91,7 @@ with sync_playwright() as pw:
             expect(page).to_have_url(BASE + href)
             expect(page.locator('main h1')).to_have_count(1)
             report['destinations'].append(href)
-    for asset in ['josh-gutierrez-resume.pdf', 'josh-gutierrez-public-resume.pdf', 'portfolio-customization-brief.pdf', 'social-cover.jpg']:
+    for asset in ['josh-gutierrez-resume.pdf', 'josh-gutierrez-public-resume.pdf', 'portfolio-customization-brief.pdf', 'mandate-brief.pdf', 'social-cover.jpg']:
         r=page.request.get(BASE + '/assets/' + asset)
         assert r.ok and r.body()==(ROOT / 'public/assets' / asset).read_bytes(), asset
         assert ('application/pdf' if asset.endswith('.pdf') else 'image/jpeg') in r.headers['content-type']
@@ -74,11 +99,19 @@ with sync_playwright() as pw:
     assert report['matched_assets']['josh-gutierrez-resume.pdf']==report['matched_assets']['josh-gutierrez-public-resume.pdf']
     touch = browser.new_page(has_touch=True, is_mobile=True, viewport={'width':390, 'height':844})
     touch.goto(BASE + '/')
+    touch.get_by_role('button',name='1.75%',exact=True).tap()
+    expect(touch.locator('#note-heading')).to_contain_text('lower turnover')
     touch.get_by_role('button',name='Analyst view').tap()
     expect(touch.locator('table.note-table')).to_be_visible()
     touch.get_by_role('button',name='Client view').tap()
     touch.locator('.note-links a[href="/lab/"]').tap()
     expect(touch).to_have_url(BASE + '/lab/')
+    touch.goto(BASE + '/rates/')
+    touch.get_by_role('button',name='Test neutral exposure').tap()
+    expect(touch.locator('#shift')).to_have_value('0')
+    expect(touch.locator('.budget-call')).to_contain_text('Neutral')
+    touch.locator('.tilt-legend').get_by_role('button', name='Reset').tap()
+    expect(touch.locator('#shift')).to_have_value('0.5')
     static=browser.new_page(java_script_enabled=False)
     static.goto(BASE+'/')
     assert f'${expected_saving}' in static.locator('.client-note').inner_text()

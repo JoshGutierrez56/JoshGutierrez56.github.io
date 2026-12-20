@@ -1,0 +1,54 @@
+#mandate{scroll-margin-top:84px}
+#mandate .mandate-brief{min-width:0}
+#mandate .mandate-question{font-size:18px;line-height:1.55;max-width:42ch;color:#263f59;text-wrap:pretty}
+.mandate-limits{margin:24px 0 17px;max-width:480px;border-top:1px solid #9caec3}
+.mandate-limit{padding:11px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #bfcbda;font-size:16px;font-weight:500}
+.mandate-limit>div{display:grid;grid-template-columns:1fr 1fr;flex:none}
+.atlas-root .mandate-limit button{border:1px solid #819abb;background:none;color:var(--navy);min-height:44px;width:81px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.atlas-root .mandate-limit button+button{border-left-width:0}
+.atlas-root .mandate-limit button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white;box-shadow:inset 0 -4px 0 var(--navy);font-weight:700}
+.mandate-limit button:hover{text-decoration:underline;text-underline-offset:3px}
+.mandate-limit button:focus-visible{outline:2px solid var(--navy);outline-offset:2px;z-index:1}
+#mandate .mandate-rule{font-size:15px;line-height:1.55;color:#405974;max-width:49ch;text-wrap:pretty}
+#note-heading{color:white;margin:16px 0 8px;font-size:clamp(25px,2.25vw,36px);line-height:1.16;letter-spacing:-.027em;text-wrap:pretty}
+.mandate-readout{color:var(--pale);font-size:14px;line-height:1.52;font-variant-numeric:tabular-nums;margin:0 0 8px}
+.mandate-readout span{white-space:nowrap}
+#mandate #note-body{gap:12px;min-height:304px}
+#note-body p.mandate-next{color:#d5e6fc}
+#note-body p.mandate-why{font-size:clamp(16px,1.23vw,19px);line-height:1.46}
+#note-body .mandate-why strong{color:white;font-weight:700}
+#mandate .note-numbers dd{font-size:clamp(25px,2.12vw,33px);letter-spacing:-.02em}
+#mandate .note-numbers dt{max-width:21ch}
+#mandate .note-numbers div{justify-content:flex-end}
+#mandate .note-numbers div:first-child{padding-right:10px}
+#note-body p.mandate-trade{color:var(--pale);font-size:14px;border-top:1px solid var(--rule);padding-top:11px;margin:0 0 10px}
+#mandate .note-table th:first-child{width:32%}
+#mandate .note-table th:last-child{width:21%}
+#mandate .note-table tbody th span{display:block;color:var(--pale);font-size:13px;margin-top:3px}
+#mandate .mandate-evidence{display:flex;align-items:center;flex-wrap:wrap;column-gap:16px;font-size:14px;color:var(--pale)}
+#mandate .mandate-evidence a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:white}
+@media(max-width:1100px){.atlas-root .mandate-limit button{width:70px}.mandate-limit{font-size:15px}}
+@media(max-width:980px){#mandate .mandate-question,#mandate .mandate-rule{max-width:65ch}.mandate-limits{max-width:100%}#mandate #note-body{min-height:0}}
+@media(max-width:700px){
+  #mandate{scroll-margin-top:66px}
+  #mandate .mandate-question{font-size:16px;line-height:1.45}
+  #mandate .mandate-rule,.mandate-readout{font-size:14px;line-height:1.44}
+  /* Keep both controls next to the result on small screens. */
+  #mandate .mandate-brief{display:flex;flex-direction:column}
+  #mandate .mandate-rule{margin-top:12px}
+  .mandate-limits{order:1;margin:14px 0 0;max-width:none}.mandate-limit{padding:7px 0;line-height:1.25}
+  #note-heading{font-size:24px;margin-top:12px}
+  #mandate .note-table th:first-child{width:31%}
+  #mandate .note-table th:last-child{width:20%}
+  #mandate .note-table td{font-size:14px}
+  .ed-page .edition-copy .ed-actions{column-gap:15px}
+}
+@media(max-width:410px){
+  #mandate .note-table th,#mandate .note-table td{font-size:13px}
+  #mandate .note-table th:first-child{width:30%}
+  #mandate .note-table th:last-child{width:21%}
+  #mandate .note-table td:last-child{white-space:normal}
+  .atlas-root .mandate-limit button{width:67px;font-size:14px}
+  .ed-page .edition-copy .ed-actions .ed-primary{padding-inline:12px;gap:9px}
+  .ed-page .edition-copy .ed-actions a{gap:6px}
+}
