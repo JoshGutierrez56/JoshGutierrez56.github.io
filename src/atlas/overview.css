@@ -1,0 +1,59 @@
+/* The cover pairs four kinds of investment work with related research. */
+.ed-page .work-overview { padding-block:clamp(40px,4.2vw,70px);gap:min(5.5vw,96px) }
+.work-overview .ed-intro + .ed-intro {margin-top:.8em}
+.work-index {min-width:0}
+.work-index h2 {font:400 clamp(30px,2.7vw,43px)/1.1 var(--display);letter-spacing:-.036em;color:var(--navy);margin:0}
+.work-index h2 em {font-weight:400;color:var(--blue)}
+.work-index p {color:#40546d;line-height:1.45;font-size:clamp(14px,1.06vw,16px);text-wrap:pretty;margin:0}
+.work-index>p {margin:5px 0 17px}
+.ed-page .work-entry {display:grid;align-items:center;grid-template-columns:minmax(0,19fr) minmax(0,81fr) auto;gap:clamp(12px,1.5vw,25px);border-top:1px solid var(--hair);padding:clamp(14px,1.3vw,22px) 0;scroll-margin-top:90px;color:var(--navy)}
+.work-entry:last-child {border-bottom:1px solid var(--hair)}
+.work-entry img {display:block;width:100%;height:auto}
+.work-entry .ed-label {display:block;font-size:11px;letter-spacing:.09em}
+.work-entry h3 {font:400 clamp(23px,2vw,30px)/1.1 var(--display);letter-spacing:-.026em;margin:7px 0 4px;text-wrap:balance}
+.work-entry>span {font:400 26px/1 'DM Sans',sans-serif;color:var(--blue)}
+.work-entry:is(:hover,:focus-visible,:active) {background:#edf3ff}
+.ed-page .rates-example>div p+p:last-child {margin-top:.8em}
+.work-entry:is(:hover,:focus-visible) h3 {color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.ed-page .work-entry:focus-visible {outline:2px solid var(--blue);outline-offset:4px}
+.ed-page .rates-example {border-top:1px solid var(--hair);padding-block:50px;scroll-margin-top:84px}
+.ed-page .rates-example>div>p:not(.ed-label) {font-size:17px;line-height:1.55;max-width:42ch;color:#334b68}
+@media (min-width:701px) and (max-width:1180px){
+  .ed-page .work-overview {gap:4.4vw}
+  .work-overview .work-entry {gap:12px;grid-template-columns:minmax(0,16fr) minmax(0,84fr) auto}
+  .work-index h2 {font-size:31px}
+  .work-entry>span {font-size:23px}
+}
+@media (min-width:701px) and (max-width:920px){
+  .work-overview .work-entry {grid-template-columns:1fr auto;gap:6px;padding:13px 0}
+  .work-entry img {display:none}
+  .work-entry h3 {font-size:22px;line-height:1.09;margin:5px 0 3px}
+  .work-index h2 {font-size:27px}
+  .work-index>p {margin-bottom:12px}
+  .ed-page .work-overview .ed-actions a {font-size:13px}
+  .ed-page .work-overview .ed-social {column-gap:clamp(6px,calc(12vw - 78px),17px)}
+  .ed-page .work-overview .ed-social a {gap:3px}
+}
+@media (min-width:701px) and (max-width:735px){
+  .ed-page .work-overview .ed-actions {column-gap:8px}
+  .ed-page .work-overview .ed-actions .ed-primary {padding-inline:7px;gap:5px}
+}
+@media (max-width:700px){
+  .ed-page .work-overview {padding-block:24px 35px;gap:16px}
+  .work-index h2 {font-size:clamp(25px,7.45vw,34px)}
+  .work-index>p {margin:4px 0 10px}
+  .work-entry h3 {font-size:clamp(23px,5.7vw,27px);margin:6px 0}
+  .work-entry .ed-label {font-size:10.5px}
+  .ed-page .work-entry {grid-template-columns:minmax(0,1fr) minmax(58px,20%);position:relative;gap:12px;padding:16px 0}
+  .work-entry img {grid-column:2;grid-row:1}
+  .work-entry>div {grid-area:1/1/2/2}
+  .work-entry>span {position:absolute;right:0;top:9px;font-size:24px}
+  .ed-page .rates-example {padding-block:32px;gap:16px}
+  .ed-page .rates-example>div>p:not(.ed-label) {font-size:16px}
+}
+@media (max-width:370px){
+  .ed-page .work-entry {gap:9px}
+  .work-entry h3 {font-size:22px}
+  .work-index h2 {font-size:7.45vw}
+  .ed-page .work-overview .ed-actions a {font-size:13px}
+}

@@ -26,7 +26,7 @@ for (const path of [...routes, "/404/"]) {
     : pageTitles[path] || "Page not found | Josh Gutierrez";
   const description =
     (path === "/rates/" ? "Why can a bond portfolio match duration and still lag? Test a scenario loss budget with 2024 Treasury yields and download the Excel model." : project?.question) ||
-    "Josh Gutierrez: investment strategy, institutional client solutions and portfolio analytics. Experience in fixed income and real estate, with interactive investment case studies.";
+    "Josh Gutierrez brings seven years in institutional investing to research on asset allocation, equities, real estate and bonds. Explore his work and client briefs.";
   let html = template
     .replace(marker, renderToString(<App initialPath={path} />))
     .replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)

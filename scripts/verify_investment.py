@@ -28,6 +28,31 @@ with sync_playwright() as pw:
     assert page.goto(BASE + '/').ok
     page.evaluate('document.fonts.ready')
     expect(page.locator('main h1')).to_have_text('Josh Gutierrez')
+    studies = ['/research/customization/', '/research/black-litterman/', '/research/real-estate-risk/', '/rates/']
+    assert page.locator('.work-entry .ed-label').all_text_contents() == ['Asset allocation', 'Equity research', 'Real estate', 'Fixed income']
+    assert page.locator('.work-entry').evaluate_all('links => links.map(a => a.getAttribute("href"))') == studies
+    for entry in page.locator('.work-entry').all():
+        label = ' '.join(entry.locator('.ed-label, h3, p').all_text_contents())
+        expect(entry).to_have_accessible_name(label, ignore_case=True)
+    for width in [761, 760, 701, 700]:
+        page.set_viewport_size({'width': width, 'height': 850})
+        expect(page.locator('.a-mobile-explore')).to_be_hidden()
+        if width == 700:
+            menu = page.locator('.a-menu-toggle')
+            menu.press('Enter')
+            expect(page.locator('.a-mobile-explore')).to_be_visible()
+            menu.press('Enter')
+            expect(page.locator('.a-mobile-explore')).to_be_hidden()
+        else:
+            expect(page.locator('#primary-nav')).to_be_visible()
+            assert page.evaluate('''() => {
+                const bar = document.querySelector('.a-header').getBoundingClientRect();
+                return [...document.querySelectorAll('#primary-nav a')].every(a => {
+                    const rect = a.getBoundingClientRect();
+                    return !rect.height || (rect.top >= bar.top-1 && rect.bottom <= bar.bottom+1);
+                });
+            }'''), width
+    expect(page.locator('.ed-actions .ed-primary')).to_have_attribute('href', '/research/')
     expect(page.locator('.history-list article')).to_have_count(4)
     assert page.locator('.history-list h3').all_text_contents() == ['AEW Capital Management', 'Loomis Sayles & Company', 'Wellington Management', 'Prime Buchholz']
     for width in [1440, 1280, 1181, 1100, 1024, 981, 980, 768, 701, 650, 425, 390, 360, 320]:
@@ -73,6 +98,11 @@ with sync_playwright() as pw:
         page.get_by_role('button', name='Client view').click()
         expect(note.locator('dl')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.evaluate('''() => ['.ed-social', '.ed-actions'].every(sel => {
+            const links = Array.from(document.querySelector(sel).querySelectorAll('a'));
+            const y = a => a.getBoundingClientRect().top + a.getBoundingClientRect().height / 2;
+            return links.every(a => Math.abs(y(a) - y(links[0])) < 1);
+        })'''), width
         report['widths'].append(width)
     page.locator('.profile-actions [href="#mandate"]').click()
     expect(page.locator('#mandate')).to_be_in_viewport()
@@ -112,8 +142,19 @@ with sync_playwright() as pw:
     expect(touch.locator('.budget-call')).to_contain_text('Neutral')
     touch.locator('.tilt-legend').get_by_role('button', name='Reset').tap()
     expect(touch.locator('#shift')).to_have_value('0.5')
+    for idx, target in enumerate(studies):
+        touch.goto(BASE + '/')
+        touch.locator('.work-entry').nth(idx).tap()
+        expect(touch).to_have_url(BASE + target)
+        expect(touch.locator('main h1')).to_be_visible()
+    for route in ['/about/', '/journey/']:
+        page.goto(BASE + route)
+        for idx, target in enumerate(['/research/macro-regime/', studies[0], studies[3], studies[2], studies[1]]):
+            page.locator('.a-timeline-controls button').nth(idx).press('Enter')
+            expect(page.locator('.a-career-chapter a')).to_have_attribute('href', target)
     static=browser.new_page(java_script_enabled=False)
     static.goto(BASE+'/')
+    expect(static.locator('.work-entry')).to_have_count(len(studies))
     assert f'${expected_saving}' in static.locator('.client-note').inner_text()
     expect(static.locator('.history-list article')).to_have_count(4)
     expect(static.locator('.note-links a[href="/research/customization/"]')).to_be_visible()

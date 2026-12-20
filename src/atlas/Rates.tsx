@@ -2,7 +2,7 @@ import { useState } from 'react';
 import data from './curve.json';
 import timing from './timing.json';
 import { Arrow } from './Shared';
-import { contactEmail, linkedin } from '../projectSelection';
+import { contactEmail } from '../projectSelection';
 import { github } from '../content';
 import ResumeLink from './ResumeLink';
 import CurveBudget, { workbook } from './CurveBudget';
@@ -28,7 +28,7 @@ export function Surface({article=false}:{article?:boolean}) {
       </div>
     </div>
     <div className="rate-graphic" data-term={term}>
-      <img src="/assets/treasury-surface.svg" alt="72 daily par yield curves, with the shortest maturities on the left and December at the back." width="780" height="407" fetchPriority="high" />
+      <img src="/assets/treasury-surface.svg" alt="72 daily par yield curves, with the shortest maturities on the left and December at the back." width="780" height="407" loading={article ? 'eager' : 'lazy'} />
       <svg className="rate-trace" viewBox="0 0 780 407" fill="none" aria-hidden="true" focusable="false">
         <path d={timing.traces[term]} stroke="#fafbfc" strokeWidth="4" vectorEffect="non-scaling-stroke" />
         <path d={timing.traces[term]} stroke="#123994" strokeWidth="1.8" vectorEffect="non-scaling-stroke" />
@@ -48,19 +48,13 @@ export function Surface({article=false}:{article?:boolean}) {
   </figure>;
 }
 
-export function Cover(){
-  return <section className="a-shell edition-hero" aria-labelledby="home-title">
-    <div className="edition-copy a-hero-copy">
-      <p className="ed-label ed-kicker">Investment strategy &amp; client solutions</p>
-      <h1 id="home-title" tabIndex={-1}>Josh <em>Gutierrez</em></h1>
-      <p className="ed-intro">I help institutional investors understand what drove returns and which risks they’re taking. I analyzed bond portfolios at Wellington and Loomis Sayles and investigated real estate fund data at AEW.</p>
-      <div className="profile-actions ed-actions">
-        <a className="ed-primary" href="/rates/">Read the rates brief <Arrow /></a>
-        <a className="ed-experience" href="#mandate">Test a mandate <span aria-hidden="true">↓</span></a>
-      </div>
-      <div className="profile-links ed-social">
-        <a href="#experience">Experience ↓</a><a href={`mailto:${contactEmail}`}>Email <Arrow /></a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a><a href={github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
-      </div>
+export function RatesExample() {
+  return <section className="a-shell ed-next rates-example" aria-labelledby="rates-example-title">
+    <div>
+      <p className="ed-label ed-kicker">Fixed income · Independent study</p>
+      <h2 id="rates-example-title">Same duration. <em>Different results.</em></h2>
+      <p>When a bond portfolio lags, I’d first check where it took interest rate risk. Two portfolios can have the same duration but react differently when short and long yields move apart.</p>
+      <p>Choose a maturity to see what happened as the Fed cut rates in 2024.</p>
     </div>
     <Surface />
   </section>;

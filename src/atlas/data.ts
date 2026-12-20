@@ -69,8 +69,8 @@ export const career = [
     label: "Measure the portfolio",
     institution: "Prime Buchholz",
     role: "Performance Analyst · Aug 2019–Feb 2022",
-    text: "For investment committee materials, I stress-tested portfolios against the financial crisis and the COVID drawdown. A portfolio’s worst periods put its allocation in perspective.",
-    question: "What actually drove the result?",
+    text: "I measured how far portfolios had drifted from target allocations to help consultants assess rebalancing. For investment committee materials, I also tested how the portfolios would have fared during the financial crisis and the COVID drawdown.",
+    question: "How much trading is justified to keep a portfolio close to its benchmark?",
     related: "customization",
   },
   {
@@ -79,28 +79,29 @@ export const career = [
     institution: "Wellington Management / Loomis Sayles",
     role: "Fixed-income associate roles",
     text: "At Wellington (Feb 2022–Jun 2023), I built performance attribution and exposure dashboards. At Loomis Sayles (Nov 2023–Aug 2024), I explained portfolio positioning in fixed income proposals.",
-    question: "Can someone else follow the reasoning?",
-    related: "pure-news",
+    question: "How can a portfolio match duration and still trail its benchmark?",
+    related: "rates",
   },
   {
     period: "2024–2026",
-    label: "Connect context and analysis",
+    label: "Check the valuations",
     institution: "AEW Capital Management",
     role: "Associate · Aug 2024–Sep 2026",
     text: "I investigated discrepancies in real estate portfolio data and worked across teams to explain fund performance and portfolio characteristics in institutional investor materials.",
-    question: "What changes when the assumptions change?",
+    question: "Can infrequent appraisals hide real estate risk?",
     related: "real-estate-risk",
   },
   {
     period: "2024–2026",
-    label: "Build, challenge, explain",
+    label: "Lead equity research",
     institution: "Northeastern University",
     role: "MBA + MS in Finance · awarded Aug 2026",
     text: "As Head of Equity Research for the student-managed 360 Huntington Fund (Jan–May 2026), I analyzed return drivers and risk and presented equity recommendations to student portfolio managers.",
-    question: "Would I still make the decision after challenging the model?",
+    question: "How much portfolio weight should a stock recommendation carry?",
     related: "black-litterman",
   },
 ];
+export const careerStudyUrl = (id: string) => id === "rates" ? "/rates/" : projectUrl(id);
 export const labCases = [
   {
     id: "customization",

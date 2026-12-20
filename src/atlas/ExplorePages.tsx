@@ -2,7 +2,7 @@ import { useState } from "react";
 import { projects, github } from "../content";
 import { outcomes } from "../outcomes";
 import { stories } from "../stories";
-import { career, projectUrl, shortNames, sourceUrl } from "./data";
+import { career, careerStudyUrl, projectUrl, shortNames, sourceUrl } from "./data";
 import { PageHeading, Arrow } from "./Shared";
 import { identities, ProjectScene } from "./ProjectIdentity";
 import { CareerLandscape } from "./ChapterArt";
@@ -36,7 +36,7 @@ export default function ExplorePage({path}:{path:string}) {
    {path==='/journey/'&&<>
      <div className="a-timeline-controls" role="group" aria-label="Career chapters">{career.map((c,i)=><button key={c.label} aria-pressed={chapter===i} onClick={()=>setChapter(i)}><span>{c.period}</span><strong>{c.label}</strong></button>)}</div>
      <CareerLandscape chapter={chapter}/>
-     <article className="a-career-chapter" key={chapter} aria-live="polite"><div><p className="a-eyebrow">CHAPTER 0{chapter+1} / {item.period}</p><h2>{item.institution}</h2><p className="a-career-role">{item.role}</p><p>{item.text}</p></div><aside role="note"><p className="a-eyebrow">A QUESTION THAT CONNECTS</p><h3>{item.question}</h3><a href={projectUrl(item.related)}>Related independent research <Arrow/></a></aside></article>
+     <article className="a-career-chapter" key={chapter} aria-live="polite"><div><p className="a-eyebrow">CHAPTER 0{chapter+1} / {item.period}</p><h2>{item.institution}</h2><p className="a-career-role">{item.role}</p><p>{item.text}</p></div><aside role="note"><p className="a-eyebrow">A QUESTION THAT CONNECTS</p><h3>{item.question}</h3><a href={careerStudyUrl(item.related)}>Related study <Arrow/></a></aside></article>
      <p className="a-disclosure">Related projects connect in subject matter; they are not represented as work produced for these employers.</p>
    </>}
    {path==='/code/'&&<><a className="a-button" href={github} target="_blank" rel="noreferrer">Open my GitHub profile <Arrow/></a><div className="explore-source-grid">{projects.map(p=><article key={p.id}><span className="a-eyebrow">{p.number} / {p.category}</span><h2>{shortNames[p.id]}</h2><p>{p.contribution}</p><div className="a-source-list">{p.links.filter(l=>l.href.includes('github.com')).map(l=><a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}<Arrow/></a>)}<a href={projectUrl(p.id)}>Case study and all resources <Arrow/></a></div></article>)}</div></>}

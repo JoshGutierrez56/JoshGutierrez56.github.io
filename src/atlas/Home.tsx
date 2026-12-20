@@ -1,7 +1,8 @@
 import QuickReview from "./QuickReview";
 import { Experience } from "./InvestmentIntro";
 import Mandate from "./Mandate";
-import { Cover } from "./Rates";
+import { RatesExample } from "./Rates";
+import Overview from "./Overview";
 import Contact from "./Contact";
 import ScrollResearch from "./ScrollResearch";
 import ResearchTheater from "./ResearchTheater";
@@ -45,12 +46,13 @@ export default function Home({
   const selected = signals[signal];
   return (
     <>
-      <Cover />
+      <Overview />
       <div className="a-shell ed-history"><Experience />
         <div className="ed-education"><p>MBA &amp; MS in Finance, Northeastern University <span>·</span> BA in Economics, Hamilton College</p><a href="/about/">360 Huntington Fund · Head of Equity Research <Arrow /></a></div>
       </div>
       <Mandate />
       <div id="quick-review"><QuickReview /></div>
+      <RatesExample />
       <div className="a-shell optional-landscape">
           <button className="a-landscape-toggle" aria-expanded={landscapeOpen} aria-controls="home-landscape" onClick={()=>setLandscapeOpen(!landscapeOpen)}>{landscapeOpen ? 'Close the research landscape' : 'Explore the research landscape'} <span aria-hidden="true">{landscapeOpen ? '−' : '+'}</span></button>
           <div id="home-landscape" hidden={!landscapeOpen} className={`a-hero-landscape${landscapeOpen ? ' is-expanded' : ''}`}>

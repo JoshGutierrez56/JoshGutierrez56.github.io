@@ -24,7 +24,7 @@ export default function Contact() {
       <div className="a-contact-copy">
         <p className="a-eyebrow">LET’S TALK</p>
         <h2 id="contact-title">Let’s talk portfolios.</h2>
-        <p>I’m interested in investment strategy and client portfolio roles. I’d be glad to walk through the Treasury brief or discuss a question your team is working on.</p>
+        <p>I’m interested in investment strategy, investment products and client portfolio management. What portfolio decision is your team working through?</p>
       </div>
       <ContactLinks />
     </section>

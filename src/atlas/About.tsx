@@ -1,6 +1,6 @@
 import { CareerLandscape } from "./ChapterArt";
 import { useState } from "react";
-import { career, projectUrl } from "./data";
+import { career, careerStudyUrl } from "./data";
 import { PageHeading, Arrow } from "./Shared";
 import { Experience } from "./InvestmentIntro";
 import Contact from "./Contact";
@@ -14,7 +14,7 @@ export default function About() {
         label="ABOUT / JOSH GUTIERREZ"
         title="Investment strategy"
         accent="& institutional client solutions"
-        description="At Prime Buchholz, I measured how portfolios drifted from policy. In fixed income, I explained positioning and performance. At AEW, I worked with investment, product, legal and compliance teams to answer institutional investors’ due diligence questions."
+        description="At Prime Buchholz, I tested how portfolios would have fared in a crisis. At Wellington and Loomis Sayles, I explained what drove bond returns. At AEW, I checked the figures behind real estate fund reports. Those questions about risk, performance and valuation came together when I researched real estate stocks for Northeastern’s student-managed 360 Huntington Fund."
       />
       <Experience full />
       <section className="a-section">
@@ -22,14 +22,13 @@ export default function About() {
           <div>
             <p className="a-eyebrow">CAREER CHAPTERS</p>
             <h2>
-              From analysis to
+              From a portfolio to
               <br />
-              <em>investor communication.</em>
+              <em>a single stock.</em>
             </h2>
           </div>
           <p>
-            Select a chapter. Related independent research shows a connection in
-            subject matter—not work produced for an employer.
+            Choose a chapter to see how that experience connects to my independent and student research. These projects are separate from my work for employers.
           </p>
         </div>
         <div
@@ -61,8 +60,8 @@ export default function About() {
           <aside role="note">
             <span className="a-eyebrow">A QUESTION THAT CONNECTS</span>
             <h4>{item.question}</h4>
-            <a href={projectUrl(item.related)}>
-              Explore related independent research <Arrow />
+            <a href={careerStudyUrl(item.related)}>
+              Explore the related study <Arrow />
             </a>
           </aside>
         </article>
