@@ -1,0 +1,70 @@
+/* Observed slope on the left. The right side is a hypothetical sizing decision. */
+.brief-actions,.budget-actions,.slope-source{display:flex;gap:4px 24px;align-items:center;flex-wrap:wrap}
+.ed-page .to-sizing{margin-top:6px;text-wrap:balance}
+.ed-page .curve-budget{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;padding-block:54px;border-bottom:1px solid #90a2ba}
+.curve-budget h2,.ed-page .budget-call{font:400 clamp(33px,3.05vw,47px)/1.1 var(--display);letter-spacing:-.035em;color:var(--navy);margin:16px 0 12px;text-wrap:balance}
+.curve-budget h2 em,.ed-page .budget-call em{font:italic 400 1em/1 var(--display);letter-spacing:-.03em;color:var(--blue);white-space:nowrap}
+.curve-budget :is(.slope-story>p:not(.ed-label),.budget-logic,.budget-note){font-size:16px;line-height:1.55;color:#304661;text-wrap:pretty}
+.curve-budget strong{font-weight:600;color:var(--navy)}
+.ed-page .slope-figure{margin:22px 0 12px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.slope-figure figcaption,.slope-source{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px;flex-wrap:wrap}
+.slope-figure figcaption{border-top:1px solid var(--hair);padding-top:12px;font-size:15px;font-weight:600}
+.slope-figure figcaption span,.slope-source,.slope-dates{font-size:13px;color:var(--muted);font-weight:400}
+.slope-frame{position:relative;margin:13px 6px 0;height:clamp(152px,13vw,194px)}
+.slope-frame svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+.slope-frame polyline{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.slope-marker,.slope-zero{position:absolute;display:block}
+.slope-zero{left:-5px;transform:translateY(-100%);color:#485b70;font-size:13px}
+.slope-marker{width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid var(--bg);background:var(--blue);border-radius:50%}
+.slope-marker b{position:absolute;font:600 15px/1.2 'DM Sans',sans-serif;background:var(--bg);padding:1px 2px;white-space:nowrap;color:var(--blue)}
+.slope-0 b{left:34px;top:-1px}.slope-1 b{bottom:26px;right:1px}
+.slope-2{background:#38516d}.slope-2 b{right:24px;bottom:-1px;color:#314965}
+.slope-dates{display:flex;justify-content:space-between;position:relative;margin:10px 6px 8px;font-size:14px}
+.slope-dates span:nth-child(2){position:absolute;transform:translateX(-50%);font-weight:600;color:var(--blue)}
+.slope-source{border-top:1px solid var(--hair);align-items:center;padding:3px 0}
+.slope-source a{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;min-height:38px}
+.slope-source a:hover{text-decoration:underline;text-underline-offset:4px}
+.budget-case{align-self:center;background:#eef3fd;padding:clamp(22px,2.5vw,38px)}
+.budget-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:13px 0 26px;background:var(--bg);border:1px solid #a4b4cc}
+.atlas-root .budget-options button{min-height:46px;color:var(--navy);background:transparent;font:600 15px/1.1 'DM Sans',sans-serif;border:0;border-left:1px solid #a4b4cc;cursor:pointer;padding:4px;white-space:nowrap}
+.atlas-root .budget-options button:first-child{border-left:0}.atlas-root .budget-options button:hover{background:#e1ebff}
+.atlas-root .budget-options button[aria-pressed=true]{color:#fff;background:var(--blue);box-shadow:inset 0 -4px var(--navy)}
+.atlas-root .budget-options button:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.ed-page .budget-call{font-size:clamp(31px,2.7vw,42px);margin:0 0 9px}
+.ed-page .budget-results{margin:20px 0 16px}.ed-page .budget-results tbody th{font-weight:500}
+.ed-page .budget-results :is(th,td):not(:first-child){white-space:nowrap}
+.ed-page .budget-note{font-size:15px}.budget-actions{margin-top:12px;justify-content:space-between}
+.ed-page .budget-actions :is(button,a){min-height:44px}
+.ed-page .apply-sized{padding:0;border:none;color:var(--blue);background:transparent;cursor:pointer;font:600 14px/1.4 'DM Sans',sans-serif}
+.ed-page .apply-sized:hover{text-decoration:underline;text-underline-offset:4px}
+.ed-page .a-skip:not(:focus){clip-path:inset(50%)}
+.ed-page .tilt-tool label b{color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed-page :is(.curve-budget,.position-test):focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+@media(max-width:1100px){
+  .ed-page .curve-budget{gap:4vw;padding-block:38px}.brief-actions{column-gap:15px}
+  .ed-page .brief-actions .ed-primary{gap:12px;padding-inline:16px}.budget-case{padding:22px}
+}
+@media(max-width:920px){
+  .ed-page .curve-budget{grid-template-columns:minmax(0,1fr);gap:26px}
+  .slope-frame{height:clamp(145px,29vw,200px)}
+  .ed-page .curve-budget h2,.ed-page .budget-call{font-size:34px}
+  .ed-page .budget-case{padding:26px}.ed-page .slope-figure{margin-top:18px}
+}
+@media(max-width:700px){
+  .ed-page .curve-budget{padding-block:32px}.ed-page .budget-case{padding:21px 16px}
+  .ed-page .curve-budget h2{font-size:32px}.ed-page .budget-call{font-size:29px}
+  .ed-page .budget-logic,.ed-page .budget-note{font-size:15px}
+  .ed-page .brief-actions .ed-primary{gap:10px;padding-inline:14px}.brief-actions{gap:2px 18px}
+  .ed-page .budget-results{margin:15px 0}.ed-page .budget-results :is(th,td):first-child{padding-left:0}
+  .budget-options{margin-bottom:21px}.atlas-root .budget-options button{font-size:14px}
+  .slope-figure figcaption{font-size:14px}.slope-marker b{font-size:14px}.slope-dates{font-size:13px}
+  .slope-source{font-size:12.5px}.slope-source a{min-height:44px}
+}
+@media(max-width:370px){
+  .ed-page .budget-case{margin-inline:-6px;padding-inline:12px}.atlas-root .budget-options button{font-size:13px}
+  .ed-page .budget-actions :is(button,a){font-size:13px}.budget-actions{column-gap:10px}
+  .ed-page .brief-actions .ed-primary{font-size:13px;padding-inline:10px;gap:6px}.ed-page .brief-actions .ed-read{font-size:13px}.brief-actions{column-gap:12px}
+  .ed-page .slope-figure figcaption{font-size:13px}.slope-source{padding-block:9px;flex-direction:column;align-items:start}
+  .slope-source a{min-height:36px}
+}
+@media print{.curve-budget,.budget-case,.slope-figure{break-inside:avoid}.brief-actions,.to-sizing,.budget-actions{display:none!important}}

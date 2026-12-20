@@ -21,10 +21,14 @@ import "./atlas/chapters.css";
 import "./atlas/explore.css";
 import "./atlas/refinement.css";
 import "./atlas/contact.css";
+import "./atlas/investment.css";
+import "./atlas/edition.css";
+import "./atlas/curve-budget.css";
 
 const container = document.getElementById("root");
 if (!container) throw new Error("Portfolio root is missing.");
-if (container.hasChildNodes())
+// A Vite-only preview has a placeholder comment, not server-rendered HTML.
+if (container.firstElementChild)
   hydrateRoot(container, <App initialPath={window.location.pathname} />);
 else
   createRoot(container).render(<App initialPath={window.location.pathname} />);

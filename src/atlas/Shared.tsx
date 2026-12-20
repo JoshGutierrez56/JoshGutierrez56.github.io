@@ -81,8 +81,7 @@ export function ResearchCard({
 export function EvidenceLabel() {
   return (
     <p className="a-disclosure">
-      Independent and student research · AI-assisted development · Not employer
-      work products or investment advice.
+      Independent and student research. No employer work products, client returns or investment advice.
     </p>
   );
 }

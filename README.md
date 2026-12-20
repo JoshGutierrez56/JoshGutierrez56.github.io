@@ -1,12 +1,14 @@
-# Josh Gutierrez | Investment Research
+# Josh Gutierrez | Investment Strategy & Client Solutions
 
-An interactive, evidence-linked portfolio: [joshgutierrez56.github.io](https://joshgutierrez56.github.io/).
+Professional experience, a sample client brief and interactive investment research: [joshgutierrez56.github.io](https://joshgutierrez56.github.io/).
 
 ## What is here
 
 A full Research Atlas in the original cool-blue, navy, and light-background palette:
 
-- **Home**: animated research landscape, three audience paths, selected findings, and a personal introduction.
+- **Home**: 72 observed U.S. Treasury curves, four institutional roles, three case studies, a second client question with analyst mode, and an optional abstract research landscape.
+- **[Fixed-income brief](./public/assets/treasury-brief.pdf)** (`/rates/`): a matched-duration illustration, interactive sensitivity and decision-date comparison, with a one-page download. The [source extract](./public/assets/treasury-2024.csv) covers Sep 17–Dec 31, 2024. Each interval is classified by its ending date, not by a causal effect of a Fed announcement. Rebuild the highlighted traces and timing groups offline with `python scripts/derive_rates.py` (Python 3.10+).
+- **[Position sizing](./public/assets/josh-gutierrez-curve-risk.xlsx)** (`/rates/#size`): the [135-date extract](./public/assets/curve-risk-2024.csv) contains 2Y and 10Y par yields in percentage points from June 17 to December 31, 2024. A symmetric stress uses the prior three-month slope change through September 17 only. Divide the hypothetical loss budget by the stress magnitude, round down in hundredths of a year, and cap the absolute tilt without enlarging or reversing it. The subsequent period is used for comparison, never to choose that cap. Not a contemporaneous trade or a maximum-loss guarantee. Run `python scripts/derive_slope.py` to regenerate the series and check the entire overlap against the original brief.
 - **Research**: 17 projects with search, discipline filters, sorting, and a three-project comparison list.
 - **Case studies**: individual addresses for all 17 projects; decision, exhibit, method, and source chapters.
 - **Decision Lab**: five guided research scenarios, including an allocation/cost comparison with explicit assumptions.
@@ -15,7 +17,7 @@ A full Research Atlas in the original cool-blue, navy, and light-background pale
 - **Compare**: browser-persisted side-by-side questions, findings, methods, and boundaries.
 - Keyboard search (Ctrl/Cmd+K), responsive navigation, reduced-motion support, pause control, and a custom 404 page.
 
-The 29 main/project routes are prerendered as real directory pages for GitHub Pages. Older `#project-*` links still resolve. The public source bundles and original interactive exhibits are retained, with historical and synthetic evidence distinguished throughout.
+The 30 main/project routes are prerendered as real directory pages for GitHub Pages. Older `#project-*` links still resolve. The public source bundles and original interactive exhibits are retained, with historical and synthetic evidence distinguished throughout.
 
 ## Run locally
 
@@ -37,7 +39,7 @@ The production build type-checks, bundles with Vite, and prerenders the full pag
 
 Research claims and project links are maintained in `src/content.ts`; the plain-language narratives are in `src/stories.ts`. The three-row comparison is documented in `public/assets/portfolio-case-study.md`, with the aggregate CSV and provenance record alongside it. Visual provenance is recorded in `public/assets/projects/PROVENANCE.md`. No security-level licensed observations or private project data are included. Historical or modeled research outputs are not live execution results, client performance or investment advice. The scale control holds the modeled cost rate constant.
 
-The site was developed with AI assistance and Higgsfield's website tooling, then adapted into this portable static React implementation. The earlier abstract editorial artwork was generated using Higgsfield and remains in the assets. The current hero uses a browser-rendered generative field, clearly labeled as illustration rather than market data. The comparison chart is built from the reviewed aggregate research values, not generated artwork. Repository and case-study links are the evidence trail; AI assistance is not evidence of a claim.
+The site was developed with AI assistance and Higgsfield's website tooling, then adapted into this portable static React implementation. The earlier abstract editorial artwork was generated using Higgsfield and remains in the assets. The optional research landscape is a browser-rendered illustration, separate from the quantitative comparison. The opening brief reads the same historical scenarios as the Decision Lab. The comparison chart is built from the reviewed aggregate research values, not generated artwork. Repository and case-study links are the evidence trail; AI assistance is not evidence of a claim.
 
 No contact form, tracking script, advertising SDK, account system or backend is included. Display fonts are self-hosted with their original licenses; system fallbacks remain available. Public contact links use the owner-approved email and LinkedIn destinations.
 
@@ -55,4 +57,6 @@ The MIT license applies to original website source code. It does not grant right
 
 `npm run build` type-checks, builds, and prerenders all routes. With the production preview listening on port 4173, `python scripts/verify_atlas.py` checks all 29 routes at 320, 390, 768, and 1440 pixels, all case-study chapters, key interaction flows, local links, legacy deep links, and JavaScript-disabled content. This script requires Python Playwright and Chromium.
 
-Route components, navigation data, and responsive styles are maintained in src/atlas. Browser-check scripts write reports outside the public build.
+`python scripts/verify_investment.py` compares both brief views with the historical aggregate CSV at 14 widths, then checks the primary links, legacy aliases, keyboard and touch interactions, and byte parity for the PDFs and share image. `verify_evidence_access.py` also reads the served PDFs with PyMuPDF. `verify_iteration4.py` needs a local copy of axe-core at `../artifacts/atlas/axe.min.js` for its accessibility checks.
+
+Route components, navigation data, and responsive styles are maintained in `src/atlas`. Browser-check scripts write reports outside the public build.

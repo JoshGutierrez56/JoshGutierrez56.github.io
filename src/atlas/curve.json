@@ -1,0 +1,141 @@
+{
+  "tenors": [
+    {
+      "key": "3m",
+      "start": 495,
+      "end": 437,
+      "a": [
+        18.0,
+        122.5
+      ],
+      "b": [
+        208.0,
+        54.5
+      ]
+    },
+    {
+      "key": "6m",
+      "start": 455,
+      "end": 424,
+      "a": [
+        63.3,
+        179.0
+      ],
+      "b": [
+        253.3,
+        75.6
+      ]
+    },
+    {
+      "key": "1y",
+      "start": 399,
+      "end": 416,
+      "a": [
+        105.8,
+        256.2
+      ],
+      "b": [
+        295.8,
+        89.9
+      ]
+    },
+    {
+      "key": "2y",
+      "start": 359,
+      "end": 425,
+      "a": [
+        156.6,
+        313.2
+      ],
+      "b": [
+        346.6,
+        82.8
+      ]
+    },
+    {
+      "key": "3y",
+      "start": 345,
+      "end": 427,
+      "a": [
+        201.3,
+        335.6
+      ],
+      "b": [
+        391.3,
+        84.2
+      ]
+    },
+    {
+      "key": "5y",
+      "start": 344,
+      "end": 438,
+      "a": [
+        260.3,
+        342.3
+      ],
+      "b": [
+        450.3,
+        75.1
+      ]
+    },
+    {
+      "key": "7y",
+      "start": 353,
+      "end": 448,
+      "a": [
+        317.7,
+        335.7
+      ],
+      "b": [
+        507.7,
+        67.2
+      ]
+    },
+    {
+      "key": "10y",
+      "start": 365,
+      "end": 458,
+      "a": [
+        387.3,
+        326.2
+      ],
+      "b": [
+        577.3,
+        60.4
+      ]
+    },
+    {
+      "key": "20y",
+      "start": 402,
+      "end": 486,
+      "a": [
+        486.1,
+        286.7
+      ],
+      "b": [
+        676.1,
+        32.7
+      ]
+    },
+    {
+      "key": "30y",
+      "start": 396,
+      "end": 478,
+      "a": [
+        570.0,
+        302.2
+      ],
+      "b": [
+        760.0,
+        50.8
+      ]
+    }
+  ],
+  "days": 72,
+  "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv",
+  "decisions": [
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm"
+  ]
+}

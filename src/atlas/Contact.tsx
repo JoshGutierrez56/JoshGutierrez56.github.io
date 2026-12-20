@@ -23,8 +23,8 @@ export default function Contact() {
     <section className="a-contact-panel" id="contact" aria-labelledby="contact-title">
       <div className="a-contact-copy">
         <p className="a-eyebrow">LET’S TALK</p>
-        <h2 id="contact-title">A question. A role.<br /><em>A conversation.</em></h2>
-        <p>For investment research, portfolio analytics, and research engineering opportunities—or a question about the work.</p>
+        <h2 id="contact-title">Let’s talk portfolios.</h2>
+        <p>I’m interested in investment strategy and client portfolio roles. I’d be glad to walk through the Treasury brief or discuss a question your team is working on.</p>
       </div>
       <ContactLinks />
     </section>

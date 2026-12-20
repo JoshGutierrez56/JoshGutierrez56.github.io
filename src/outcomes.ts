@@ -6,7 +6,7 @@ export const outcomes: Record<string, Outcome> = {
   "macro-regime": {kind: "Finding", finding: "A 1.06 validation information ratio reversed to -0.48 in the later evaluation at ten-basis-point trading costs.", implication: "A signal needs to survive changing conditions, not just fit an earlier sample. The public evidence preserves both outcomes."},
   customization: {
     kind: "Finding",
-    finding: "Trading about 60% less saved only $110 a year per $1 million, while adding 27 basis points of tracking error in the historical no-gold account.",
+    finding: "In the historical no-gold case, 60% lower turnover cut modeled annual costs by about $110 per $1 million and added 27 basis points of gross tracking error versus minimum risk.",
     implication: "Compare the dollar savings with the extra departure from the investment policy before choosing a lower-turnover allocation.",
   },
   "pure-news": {

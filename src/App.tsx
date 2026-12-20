@@ -3,6 +3,7 @@ import { useSiteMotion } from "./atlas/Motion";
 import { useEffect, useRef, useState } from "react";
 import { projects, github } from "./content";
 import Home from "./atlas/Home";
+import Rates from "./atlas/Rates";
 import Library, { Compare } from "./atlas/Library";
 import CaseStudy from "./atlas/CaseStudy";
 import Lab from "./atlas/Lab";
@@ -103,9 +104,11 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
         "#explore": "/research/",
         "#home": "/",
       };
-      if (aliases[location.hash]) {
-        history.replaceState({}, "", aliases[location.hash]);
-        setPath(aliases[location.hash]);
+      // Replacing the URL clears location.hash. Keep the target for React too.
+      const alias = aliases[location.hash];
+      if (alias) {
+        history.replaceState({}, "", alias);
+        setPath(alias);
         window.scrollTo(0, 0);
       } else setPath(normalize(location.pathname));
     };
@@ -173,7 +176,7 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
       /* Keep in-memory state. */
     }
   };
-  const pageMatches = [...nav, ...exploreTabs].filter(([, label]) => label.toLowerCase().includes(search.trim().toLowerCase()));
+  const pageMatches = [...nav, ["/rates/", "Treasury curve · Fixed income brief"], ...exploreTabs].filter(([, label]) => label.toLowerCase().includes(search.trim().toLowerCase()));
   const matches = projects
     .filter((p) =>
       [p.id, p.title, p.question, shortNames[p.id], p.category, ...p.methods]
@@ -184,7 +187,7 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
     .slice(0, 8);
   return (
     <div
-      className={`atlas-root ${paused ? "motion-paused" : ""}`}
+      className={`atlas-root ${path === "/" || path === "/rates/" ? "ed-page" : ""} ${paused ? "motion-paused" : ""}`}
       onClick={(e) => {
         if (
           e.defaultPrevented ||
@@ -229,13 +232,9 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
       />
       <header className="a-header">
         <div className="a-shell a-header-inner">
-          <a href="/" className="a-brand" aria-label="JG. Josh Gutierrez Research Atlas home">
-            <span>
-              JG<i>.</i>
-            </span>
-            <span>
-              JOSH GUTIERREZ<small>RESEARCH ATLAS</small>
-            </span>
+          <a href="/" className="a-brand">
+            <span><span className="a-contact-sr">Home: </span>JG<i>.</i></span>
+            <span>Josh Gutierrez</span>
           </a>
           <nav
             className={menu ? "is-open" : ""}
@@ -263,9 +262,13 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
               className="a-search-trigger"
               onClick={openSearch}
               ref={searchButton}
-              aria-label="Search site"
+              aria-keyshortcuts="Control+k Meta+k"
             >
-              <span aria-hidden="true">&#8981;</span>
+              <span className="a-contact-sr">Search site </span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="M15 15 21 21" />
+              </svg>
               <kbd>Ctrl K</kbd>
             </button>
             <a
@@ -286,10 +289,12 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
           </div>
         </div>
       </header>
-      <ExploreNavigation path={path} />
+      {path !== "/" && path !== "/rates/" && <ExploreNavigation path={path} />}
       <main id="main" key={path}>
         {path === "/" ? (
           <Home saved={saved} onSave={save} paused={paused} />
+        ) : path === "/rates/" ? (
+          <Rates />
         ) : path === "/research/" ? (
           <Library saved={saved} onSave={save} />
         ) : path === "/lab/" ? (
@@ -317,11 +322,12 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
           </div>
         )}
       </main>
+      {(path === "/" || path === "/rates/") && <ExploreNavigation path={path} />}
       <footer className="a-footer">
         <div className="a-shell">
           <div className="a-footer-top">
             <a className="a-footer-name" href="/">
-              Josh Gutierrez<span>Questions. Models. Judgment.</span>
+              Josh Gutierrez<span>Investment strategy & client solutions</span>
             </a>
             <div>
               <a href="/research/">

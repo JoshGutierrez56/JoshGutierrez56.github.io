@@ -2,74 +2,29 @@ import { CareerLandscape } from "./ChapterArt";
 import { useState } from "react";
 import { career, projectUrl } from "./data";
 import { PageHeading, Arrow } from "./Shared";
-import { github } from "../content";
+import { Experience } from "./InvestmentIntro";
 import Contact from "./Contact";
-import ResumeLink from "./ResumeLink";
 
 export default function About() {
   const [chapter, setChapter] = useState(4);
   const item = career[chapter];
   return (
-    <div className="a-shell">
+    <div className="a-shell editorial-about">
       <PageHeading
         label="ABOUT / JOSH GUTIERREZ"
-        title="An investment perspective."
-        accent="A research instinct."
-        description="My work connects portfolio analytics, fixed-income communication, and hands-on investment research. I care about the point where an interesting model becomes a decision someone can explain."
+        title="Investment strategy"
+        accent="& institutional client solutions"
+        description="At Prime Buchholz, I measured how portfolios drifted from policy. In fixed income, I explained positioning and performance. At AEW, I worked with investment, product, legal and compliance teams to answer institutional investors’ due diligence questions."
       />
-      <section className="a-about-intro">
-        <div className="a-identity-card">
-          <div className="a-identity-mark" aria-hidden="true">
-            JG<span>.</span>
-          </div>
-          <div>
-            <span className="a-eyebrow">JOSH GUTIERREZ</span>
-            <h2>
-              Investments.
-              <br />
-              Models.
-              <br />
-              <em>Judgment.</em>
-            </h2>
-            <a href={github} target="_blank" rel="noreferrer">
-              Explore my public work <Arrow />
-            </a>
-          </div>
-        </div>
-        <div className="a-about-text">
-          <p className="a-eyebrow">WHAT CONNECTS THE WORK</p>
-          <h2>The question comes first.</h2>
-          <p>
-            A portfolio constraint, a disclosure change, a model that looks
-            convincing: each is a starting point, not a conclusion. I’m
-            interested in what survives the next question.
-          </p>
-          <p>
-            My professional experience spans Prime Buchholz, Wellington
-            Management, Loomis Sayles, and AEW Capital Management. My MBA and MS
-            in Finance at Northeastern added graduate investment study and
-            student-fund research leadership to that institutional context.
-          </p>
-          <p>
-            The research here is independent and student work, not an employer
-            portfolio or endorsement. I direct the questions, investment
-            interpretation, and project development, with AI assistance in
-            implementation.
-          </p>
-          <a className="a-text-link" href="/methods/">
-            Explore the research method <Arrow />
-          </a>
-          <div className="a-about-resume"><ResumeLink /></div>
-        </div>
-      </section>
+      <Experience full />
       <section className="a-section">
         <div className="a-section-head">
           <div>
-            <p className="a-eyebrow">THE PROFESSIONAL THREAD</p>
+            <p className="a-eyebrow">CAREER CHAPTERS</p>
             <h2>
-              Context accumulates.
+              From analysis to
               <br />
-              <em>So do better questions.</em>
+              <em>investor communication.</em>
             </h2>
           </div>
           <p>
@@ -116,9 +71,9 @@ export default function About() {
         <div>
           <p className="a-eyebrow">EDUCATION</p>
           <h2>
-            Finance and economics.
+            Economics, finance
             <br />
-            <em>In conversation.</em>
+            <em>& student leadership.</em>
           </h2>
         </div>
         <div>
@@ -128,7 +83,7 @@ export default function About() {
             <p>
               D’Amore-McKim School of Business
               <br />
-              Investments · Mutual Fund Management
+              Head of Equity Research, student-managed 360 Huntington Fund (Jan–May 2026)
             </p>
           </article>
           <article>
@@ -138,6 +93,7 @@ export default function About() {
           </article>
         </div>
       </section>
+      <p className="work-origin">The projects on this site are independent or student research. I chose the questions, directed the work and interpreted the results. They are separate from my professional responsibilities. <a href="/methods/" className="a-text-link">Methods and evidence <Arrow /></a></p>
       <Contact />
     </div>
   );
