@@ -83,6 +83,10 @@ export default function About() {
               D’Amore-McKim School of Business
               <br />
               Head of Equity Research, student-managed 360 Huntington Fund (Jan–May 2026)
+              <br />
+              President, Options Club
+              <br />
+              President, Commodities Club
             </p>
           </article>
           <article>

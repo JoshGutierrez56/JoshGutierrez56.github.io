@@ -33,7 +33,7 @@ export default function Overview() {
       <p className="ed-label ed-kicker">Investment strategy &amp; client solutions</p>
       <h1 id="home-title" tabIndex={-1}>Josh <em>Gutierrez</em></h1>
       <p className="ed-intro">I’ve spent seven years helping institutional investors weigh rebalancing decisions, understand bond returns and evaluate real estate funds.</p>
-      <p className="ed-intro">As Head of Equity Research for Northeastern’s student-managed 360 Huntington Fund, I used performance attribution to help size stock positions.</p>
+      <p className="ed-intro">As Head of Equity Research for Northeastern’s student-managed 360 Huntington Fund, I used performance attribution to help size stock positions. I also served as president of both the Options Club and the Commodities Club.</p>
       <div className="profile-actions ed-actions">
         <a className="ed-primary" href="/research/">Explore research <Arrow /></a>
         <a className="ed-experience" href="#mandate">Test a mandate <span aria-hidden="true">↓</span></a>
